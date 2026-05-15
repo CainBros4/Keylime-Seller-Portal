@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #111110;
+  --ink-soft: #2a2924;
+  --paper: #f7f4ec;
+  --paper-deep: #efe9dc;
+  --paper-soft: #fbf8f1;
+  --clay: #b27330;
+  --clay-soft: #d99a5a;
+  --olive: #6b7a3e;
+  --rust: #a85a3c;
+  --rule: #d8d1c0;
+  --rule-soft: #e8e2d2;
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Geist", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 10% 0%, rgba(178, 115, 48, 0.04), transparent 40%),
+      radial-gradient(circle at 95% 80%, rgba(107, 122, 62, 0.05), transparent 40%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .display {
+    font-family: "Fraunces", "Times New Roman", serif;
+    font-feature-settings: "ss01" on, "ss02" on;
+    letter-spacing: -0.01em;
+  }
+
+  /* Subtle paper grain on cards */
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(17, 17, 16, 0.025) 1px, transparent 1px);
+    background-size: 3px 3px;
+    opacity: 0.5;
+    border-radius: inherit;
+  }
+
+  ::selection {
+    background: var(--clay);
+    color: var(--paper);
+  }
+}
+
+@layer components {
+  .card {
+    background: var(--paper-soft);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    position: relative;
+  }
+
+  .label-meta {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  .divider-rule {
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    transition: background 120ms ease;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--clay);
+  }
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    transition: all 120ms ease;
+  }
+  .btn-ghost:hover {
+    border-color: var(--ink);
+    background: var(--paper-deep);
+  }
+
+  .input-base {
+    background: var(--paper-soft);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 10px 12px;
+    color: var(--ink);
+    font-size: 14px;
+    width: 100%;
+    transition: border-color 120ms ease;
+  }
+  .input-base:focus {
+    outline: none;
+    border-color: var(--ink);
+  }
+  .input-base::placeholder {
+    color: rgba(42, 41, 36, 0.45);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule);
+  border-radius: 10px;
+  border: 2px solid var(--paper);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--clay);
+}
+
+/* Page-load fade */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-in {
+  animation: fade-in-up 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
